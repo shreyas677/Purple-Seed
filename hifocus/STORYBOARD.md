@@ -10,7 +10,7 @@ Approved script: `script/reel-script_v2.md`. Blank plates are Higgsfield footage
 
 ## Frame 1: Hook (0-2.5s)
 
-- status: built
+- status: animated
 - src: compositions/frames/01-yard-night.html
 - duration: 2.5s
 - voiceover: “There’s someone in this shot.”
@@ -20,7 +20,7 @@ The viewfinder drifts across black, hunting. It never settles.
 
 ## Frame 2: Spotted (2.5-6s)
 
-- status: built
+- status: animated
 - src: compositions/frames/01-yard-night.html
 - duration: 3.5s
 - voiceover: “Eighty metres out. Total darkness. Spotted.”
@@ -30,7 +30,7 @@ Infrared lifts the picture to grey. The viewfinder snaps to the watchman, who ra
 
 ## Frame 3: Lens (6-7s)
 
-- status: built
+- status: animated
 - src: compositions/frames/02-product.html
 - duration: 1s
 - voiceover: (no voice yet)
@@ -40,7 +40,7 @@ We fly backwards out of the yard, through the lens glass.
 
 ## Frame 4: Product (7-9.5s)
 
-- status: built
+- status: animated
 - src: compositions/frames/02-product.html
 - duration: 2.5s
 - voiceover: “Meet the Hi-Focus two-megapixel vandal bullet.”
@@ -50,7 +50,7 @@ The pull-back lands on the full camera. The viewfinder closes in around it.
 
 ## Frame 5: Zoom, wide (9.5-11.5s)
 
-- status: built
+- status: animated
 - src: compositions/frames/03-zoom.html
 - duration: 2s
 - voiceover: “Five-x motorised zoom.”
@@ -60,7 +60,7 @@ The whole yard in daylight, with the viewfinder open wide. One unbroken shot sta
 
 ## Frame 6: Zoom, tight (11.5-14s)
 
-- status: built
+- status: animated
 - src: compositions/frames/03-zoom.html
 - duration: 2.5s
 - voiceover: “From the whole yard to one gate.”
@@ -70,7 +70,7 @@ The viewfinder tightens to the gate and the picture follows. The angle counts do
 
 ## Frame 7: AI (14-18s)
 
-- status: built
+- status: animated
 - src: compositions/frames/04-ai.html
 - duration: 4s
 - voiceover: “It knows a person from a vehicle. So, fewer false alarms.”
@@ -80,7 +80,7 @@ No cut. A person walks in, then a van. The viewfinder splits in two and labels e
 
 ## Frame 8: Impact (18-20s)
 
-- status: built
+- status: animated
 - src: compositions/frames/05-tough.html
 - duration: 2s
 - voiceover: “Hit it.”
@@ -90,7 +90,7 @@ A hard hit knocks the viewfinder sideways. The camera does not move. The viewfin
 
 ## Frame 9: Rain (20-22s)
 
-- status: built
+- status: animated
 - src: compositions/frames/05-tough.html
 - duration: 2s
 - voiceover: “Soak it. It keeps watching.”
@@ -100,7 +100,7 @@ Same framing. Rain sweeps through and breaks on the hood.
 
 ## Frame 10: Specs, first line (22-22.75s)
 
-- status: built
+- status: animated
 - src: compositions/frames/06-specs.html
 - duration: 0.75s
 - voiceover: (music only)
@@ -110,7 +110,7 @@ The viewfinder steps along the camera. One line lands on each step.
 
 ## Frame 11: Specs, all four (22.75-25s)
 
-- status: built
+- status: animated
 - src: compositions/frames/06-specs.html
 - duration: 2.25s
 - voiceover: (music only)
@@ -120,7 +120,7 @@ By the fourth beat every line is up and the viewfinder is at the mount.
 
 ## Frame 12: Close (25-29s)
 
-- status: built
+- status: animated
 - src: compositions/frames/07-close.html
 - duration: 4s
 - voiceover: “Hi-Focus. Enhancing your sixth sense.”

@@ -4,36 +4,53 @@
       @font-face { font-family: "General Sans"; font-weight: 600; src: url("assets/fonts/general-sans-600.woff2"); }
       @font-face { font-family: "IBM Plex Sans"; font-weight: 500; src: url("assets/fonts/ibm-plex-sans-latin-500-normal.woff2"); }
       #root { position: absolute; inset: 0; overflow: hidden; font-family: "IBM Plex Sans", sans-serif; font-weight: 500;
-        --blue: #0981c4; --navy: #0e1723; --fog: #eef2f5; --carbon: #171c22; --steel: #5e6977; --yellow: #ffb547; }
+        --blue: #0981c4; --navy: #0e1723; --fog: #eef2f5; --yellow: #ffb547; --vf: #ffb547; --vft: #0e1723; }
       .fill { position: absolute; inset: 0; }
-      .hero, .line { position: absolute; left: 120px; font-family: "General Sans", sans-serif; font-weight: 700; white-space: nowrap; }
-      .hero { top: 292px; font-size: 250px; line-height: 1; letter-spacing: -0.03em; margin-left: -10px; }
-      .line { top: 544px; font-size: 92px; line-height: 1.05; letter-spacing: -0.015em; }
-      .small { position: absolute; left: 120px; font-size: 42px; line-height: 1.25; }
-      .vf { position: absolute; left: 0; top: 0; width: 100px; height: 100px; }
-      .vf svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-      .vf path { fill: none; stroke: var(--vf, var(--yellow)); stroke-width: 9; vector-effect: non-scaling-stroke; }
-      .tag { position: absolute; font-size: 40px; font-weight: 500; line-height: 1; padding: 9px 16px 11px; white-space: nowrap;
-        background: var(--vf, var(--yellow)); color: var(--vft, var(--navy)); }
+      .txt { position: absolute; left: 120px; white-space: nowrap; }
+      .txt > span { display: inline-block; }
+      .hero { top: 292px; margin-left: -10px; font: 700 250px/1 "General Sans", sans-serif; letter-spacing: -0.03em; }
+      .line { top: 544px; font: 700 92px/1.05 "General Sans", sans-serif; letter-spacing: -0.015em; }
+      .big { top: 288px; font: 700 136px/1.02 "General Sans", sans-serif; letter-spacing: -0.02em; }
+      .small { font-size: 42px; line-height: 1.25; }
+      .ov { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+      .ov .b { fill: none; stroke: var(--vf); stroke-width: 9; vector-effect: non-scaling-stroke; }
+      .tag { position: absolute; left: 0; top: 0; font-size: 40px; line-height: 1; padding: 9px 16px 11px; white-space: nowrap; background: var(--vf); color: var(--vft); }
       .ph { position: absolute; left: 120px; top: 1690px; font-size: 32px; line-height: 1.35; white-space: nowrap; }
       #root { --vf: var(--blue); --vft: #fff; }
       .panel { position: absolute; left: 0; top: 0; width: 100%; height: 700px; background: var(--fog); }
-      .plate { position: absolute; left: 0; top: 700px; width: 100%; height: 1220px; background: #c6cfd7; }
-      .hero { color: var(--blue); } .line { color: var(--navy); }
-      #ai-line { top: 288px; font-size: 136px; line-height: 1.02; color: var(--blue); }
+      .hero, .big { color: var(--blue); } .line { color: var(--navy); }
     </style>
     <div id="root" data-composition-id="ai" data-width="1080" data-height="1920">
-      <div class="plate"></div><div class="panel"></div>
-      <div class="vf" id="ai-vf-h" style="left:120px;top:990px;width:250px;height:250px"><svg viewBox="0 0 100 100"><path d="M1 21.5V1H21.5M78.5 1H99V21.5M99 78.5V99H78.5M21.5 99H1V78.5" /></svg></div>
-      <div id="ai-tag-h" class="tag" style="left:120px;top:922px">HUMAN</div>
-      <div class="vf" id="ai-vf-v" style="left:430px;top:830px;width:450px;height:450px"><svg viewBox="0 0 100 100"><path d="M1 21.5V1H21.5M78.5 1H99V21.5M99 78.5V99H78.5M21.5 99H1V78.5" /></svg></div>
-      <div id="ai-tag-v" class="tag" style="left:430px;top:762px">VEHICLE</div>
-      <div id="ai-line" class="clip line" data-start="0" data-duration="4" data-track-index="2">Fewer false<br />alarms.</div>
+      <div id="ai-panel" class="panel"></div>
+      <svg class="ov" viewBox="0 0 1080 1920" data-layout-allow-overflow><g id="ai-vf-h"><g id="ai-vf-h-r"><path class="b" d="M1 21.5V1H21.5M78.5 1H99V21.5M99 78.5V99H78.5M21.5 99H1V78.5" /></g></g><g id="ai-vf-v"><g id="ai-vf-v-r"><path class="b" d="M1 21.5V1H21.5M78.5 1H99V21.5M99 78.5V99H78.5M21.5 99H1V78.5" /></g></g></svg>
+      <div id="ai-tag-h" class="tag">HUMAN</div>
+      <div id="ai-tag-v" class="tag">VEHICLE</div>
+      <div id="ai-l1" class="clip txt big" data-start="1.8" data-duration="2.2" data-track-index="2"><span id="ai-l1-t">Fewer false</span></div>
+      <div id="ai-l2" class="clip txt big" data-start="1.8" data-duration="2.2" data-track-index="2" style="top:427px"><span id="ai-l2-t">alarms.</span></div>
       <div id="ai-ph" class="clip ph" data-start="0" data-duration="4" data-track-index="3" data-layout-ignore style="color:#2f3842">Higgsfield clip 2, continues<br />At the gate: a person walks in, then a van</div>
     </div>
     <script>
       {
         const tl = gsap.timeline({ paused: true });
+        // viewfinder state: x, y, side (the drawing is a 100-unit square)
+        const box = (x, y, s) => ({ x, y, scale: s / 100 });
+        // keys: [time, state, duration, ease]; every move states both ends, so seeking is exact
+        const path = (el, keys) => {
+          tl.set(el, { svgOrigin: "0 0", ...keys[0][1] }, 0);
+          for (let i = 1; i < keys.length; i++) tl.fromTo(el, { ...keys[i - 1][1] }, { ...keys[i][1], duration: keys[i][2], ease: keys[i][3], immediateRender: false }, keys[i][0]);
+        };
+        const focus = (el, t, d = 0.2) => tl.fromTo(el, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: d, ease: "power4.out" }, t);
+        const wipe = (el, t, d = 0.28) => tl.fromTo(el, { clipPath: "inset(-10% 100% -20% 0%)" }, { clipPath: "inset(-10% -2% -20% 0%)", duration: d, ease: "power3.out" }, t);
+        const stamp = (el, t) => tl.fromTo(el, { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, transformOrigin: "0% 60%", duration: 0.2, ease: "expo.out" }, t);
+        const out = (el, t, d = 0.15) => tl.fromTo(el, { opacity: 1 }, { opacity: 0, duration: d, ease: "power2.in", immediateRender: false }, t);
+        // the panel lifts so the gate fills the frame, then drops back with the claim
+        path("#ai-panel", [[0, { y: 0 }], [0.02, { y: -710 }, 0.4, "power3.inOut"], [1.75, { y: 0 }, 0.4, "expo.out"]]);
+        // one viewfinder splits in two
+        path("#ai-vf-h", [[0, box(400, 990, 300)], [0.5, box(120, 990, 250), 0.35, "expo.out"]]);
+        path("#ai-vf-v", [[0, box(400, 990, 300)], [1.1, box(430, 830, 450), 0.35, "expo.out"]]);
+        tl.set("#ai-tag-h", { x: 120, y: 922 }, 0); tl.set("#ai-tag-v", { x: 430, y: 762 }, 0);
+        wipe("#ai-tag-h", 0.8, 0.18); wipe("#ai-tag-v", 1.4, 0.18);
+        focus("#ai-l1-t", 2.0); focus("#ai-l2-t", 2.15);
         window.__timelines["ai"] = tl;
       }
     </script>
