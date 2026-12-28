@@ -15,7 +15,6 @@
       .ov { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
       .ov .b { fill: none; stroke: var(--vf); stroke-width: 9; vector-effect: non-scaling-stroke; }
       .tag { position: absolute; left: 0; top: 0; font-size: 40px; line-height: 1; padding: 9px 16px 11px; white-space: nowrap; background: var(--vf); color: var(--vft); }
-      .ph { position: absolute; left: 120px; top: 1690px; font-size: 32px; line-height: 1.35; white-space: nowrap; }
       #yn-night { background: #05080d; }
       .txt { color: #fff; }
       #yn-rec { top: 730px; color: #c3ccd4; font-size: 38px; }
@@ -30,14 +29,14 @@
       <div id="yn-num" class="clip txt hero" data-start="2.5" data-duration="3.4" data-track-index="2"><span id="yn-num-t">80 m</span></div>
       <div id="yn-dark" class="clip txt line" data-start="2.5" data-duration="3.4" data-track-index="2"><span id="yn-dark-t">Total darkness.</span></div>
       <div id="yn-ir" class="clip txt small" data-start="2.5" data-duration="3.4" data-track-index="2" style="top:660px"><span id="yn-ir-t">Smart IR</span></div>
-      <div id="yn-ph1" class="clip ph" data-start="0" data-duration="2.5" data-track-index="3" data-layout-ignore style="color:#8d99a6">Higgsfield clip 1<br />Night yard, before infrared: almost black</div>
-      <div id="yn-ph2" class="clip ph" data-start="2.5" data-duration="3.4" data-track-index="3" data-layout-ignore style="color:#eef2f5">Higgsfield clip 1, continues<br />Infrared on: watchman by the gate, hand up</div>
     </div>
     <script>
       {
         const tl = gsap.timeline({ paused: true });
-        // viewfinder state: x, y, side (the drawing is a 100-unit square)
-        const box = (x, y, s) => ({ x, y, scale: s / 100 });
+        // viewfinder state: x, y, width, height (the drawing is a 100-unit square)
+        const box = (x, y, w, h = w) => ({ x, y, scaleX: w / 100, scaleY: h / 100 });
+        // keys that follow something in the footage, already measured frame by frame
+        const follow = (rows) => rows.map(([t, ...b]) => [t, box(...b), 0.1, "none"]);
         // keys: [time, state, duration, ease]; every move states both ends, so seeking is exact
         const path = (el, keys) => {
           tl.set(el, { svgOrigin: "0 0", ...keys[0][1] }, 0);
@@ -48,7 +47,7 @@
         const stamp = (el, t) => tl.fromTo(el, { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, transformOrigin: "0% 60%", duration: 0.2, ease: "expo.out" }, t);
         const out = (el, t, d = 0.15) => tl.fromTo(el, { opacity: 1 }, { opacity: 0, duration: d, ease: "power2.in", immediateRender: false }, t);
         // clip 1 stays dark until the infrared comes on at 2.5 s
-        tl.fromTo("#yn-night", { opacity: 0.93 }, { opacity: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, 2.5);
+        tl.fromTo("#yn-night", { opacity: 0.82 }, { opacity: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, 2.5);
         for (let i = 0; i < 5; i++) tl.set("#yn-dot", { opacity: i % 2 ? 1 : 0.15 }, 0.5 + i * 0.4);
         // hunting, then the snap to the watchman, then a tighter lock on "Spotted"
         path("#yn-vf", [
@@ -56,14 +55,14 @@
           [0.05, box(500, 850, 400), 0.7, "power2.inOut"],
           [0.85, box(560, 1130, 400), 0.55, "power2.inOut"],
           [1.5, box(110, 1040, 400), 0.75, "power2.inOut"],
-          [2.5, box(605, 955, 300), 0.35, "expo.out"],
-          [4.4, box(640, 990, 230), 0.3, "back.out(1.6)"],
+          [2.5, box(454, 985, 300), 0.35, "expo.out"],
+          [4.85, box(494, 1020, 220), 0.3, "back.out(1.6)"],
           [5.7, box(-560, -160, 2200), 0.3, "power3.in"],
         ]);
         tl.set("#yn-vf-x", { opacity: 0 }, 2.5);
-        path("#yn-tag", [[0, { x: 605, y: 887 }], [4.4, { x: 640, y: 922 }, 0.3, "back.out(1.6)"]]);
+        path("#yn-tag", [[0, { x: 454, y: 917 }], [4.85, { x: 494, y: 952 }, 0.3, "back.out(1.6)"]]);
         wipe("#yn-tag", 3.0, 0.18); out("#yn-tag", 5.6, 0.1);
-        stamp("#yn-num-t", 2.6); wipe("#yn-dark-t", 3.3); focus("#yn-ir-t", 3.9);
+        stamp("#yn-num-t", 2.6); wipe("#yn-dark-t", 3.7); focus("#yn-ir-t", 4.2);
         out("#yn-num-t", 5.65); out("#yn-dark-t", 5.6); out("#yn-ir-t", 5.55);
         window.__timelines["yard-night"] = tl;
       }

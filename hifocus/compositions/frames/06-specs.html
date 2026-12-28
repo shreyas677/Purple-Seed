@@ -15,7 +15,6 @@
       .ov { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
       .ov .b { fill: none; stroke: var(--vf); stroke-width: 9; vector-effect: non-scaling-stroke; }
       .tag { position: absolute; left: 0; top: 0; font-size: 40px; line-height: 1; padding: 9px 16px 11px; white-space: nowrap; background: var(--vf); color: var(--vft); }
-      .ph { position: absolute; left: 120px; top: 1690px; font-size: 32px; line-height: 1.35; white-space: nowrap; }
       #sp-rig { position: absolute; inset: 0; }
       #sp-cam { position: absolute; left: 0; top: 0; width: 2000px; height: 2000px; }
       .row { font: 600 70px/1 "General Sans", sans-serif; letter-spacing: -0.01em; }
@@ -27,15 +26,17 @@
       <svg class="ov" viewBox="0 0 1080 1920" data-layout-allow-overflow><g id="sp-vf"><g id="sp-vf-r"><path class="b" d="M1 21.5V1H21.5M78.5 1H99V21.5M99 78.5V99H78.5M21.5 99H1V78.5" /></g></g></svg>
       </div>
       <div id="sp-1" class="clip txt row" data-start="0.0" data-duration="3.0" data-track-index="2" style="top:292px"><span id="sp-1-t">Two-way audio</span></div>
-      <div id="sp-2" class="clip txt row" data-start="0.7" data-duration="2.3" data-track-index="2" style="top:388px"><span id="sp-2-t">120 dB WDR</span></div>
-      <div id="sp-3" class="clip txt row" data-start="1.4" data-duration="1.6" data-track-index="2" style="top:484px"><span id="sp-3-t">microSD up to 512 GB</span></div>
-      <div id="sp-4" class="clip txt row" data-start="2.1" data-duration="0.9" data-track-index="2" style="top:580px"><span id="sp-4-t">PoE</span></div>
+      <div id="sp-2" class="clip txt row" data-start="0.6" data-duration="2.4" data-track-index="2" style="top:388px"><span id="sp-2-t">120 dB WDR</span></div>
+      <div id="sp-3" class="clip txt row" data-start="1.2" data-duration="1.8" data-track-index="2" style="top:484px"><span id="sp-3-t">microSD up to 512 GB</span></div>
+      <div id="sp-4" class="clip txt row" data-start="1.8" data-duration="1.2" data-track-index="2" style="top:580px"><span id="sp-4-t">PoE</span></div>
     </div>
     <script>
       {
         const tl = gsap.timeline({ paused: true });
-        // viewfinder state: x, y, side (the drawing is a 100-unit square)
-        const box = (x, y, s) => ({ x, y, scale: s / 100 });
+        // viewfinder state: x, y, width, height (the drawing is a 100-unit square)
+        const box = (x, y, w, h = w) => ({ x, y, scaleX: w / 100, scaleY: h / 100 });
+        // keys that follow something in the footage, already measured frame by frame
+        const follow = (rows) => rows.map(([t, ...b]) => [t, box(...b), 0.1, "none"]);
         // keys: [time, state, duration, ease]; every move states both ends, so seeking is exact
         const path = (el, keys) => {
           tl.set(el, { svgOrigin: "0 0", ...keys[0][1] }, 0);
@@ -48,9 +49,9 @@
         // slow push along the camera; the viewfinder frames a part for each line: front, lens, body, mount
         tl.set("#sp-cam", { x: -60, y: 440, scale: 0.6, transformOrigin: "0 0" }, 0);
         tl.fromTo("#sp-rig", { x: 14 }, { x: -14, duration: 3, ease: "none" }, 0);
-        path("#sp-vf", [[0, box(-60, 760, 570)], [0, box(35, 875, 380), 0.3, "expo.out"], [0.7, box(80, 945, 220), 0.3, "expo.out"], [1.4, box(300, 780, 480), 0.35, "expo.out"], [2.1, box(688, 860, 352), 0.3, "expo.out"], [2.78, box(-210, 35, 1500), 0.22, "power3.in"]]);
-        for (let i = 0; i < 4; i++) { const t = i * 0.7, el = `#sp-${i + 1}-t`; wipe(el, t + 0.02, 0.22);
-          tl.set(el, { color: "#ffb547" }, t); if (i < 3) tl.set(el, { color: "#ffffff" }, t + 0.7); out(el, 2.84, 0.13); }
+        path("#sp-vf", [[0, box(-60, 760, 570)], [0, box(35, 875, 380), 0.3, "expo.out"], [0.6, box(80, 945, 220), 0.3, "expo.out"], [1.2, box(300, 780, 480), 0.35, "expo.out"], [1.8, box(688, 860, 352), 0.3, "expo.out"], [2.78, box(-210, 35, 1500), 0.22, "power3.in"]]);
+        for (let i = 0; i < 4; i++) { const t = i * 0.6, el = `#sp-${i + 1}-t`; wipe(el, t + 0.02, 0.22);
+          tl.set(el, { color: "#ffb547" }, t); if (i < 3) tl.set(el, { color: "#ffffff" }, t + 0.6); out(el, 2.84, 0.13); }
         out("#sp-cam", 2.8, 0.18);
         window.__timelines["specs"] = tl;
       }

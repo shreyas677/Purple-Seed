@@ -15,25 +15,26 @@
       .ov { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
       .ov .b { fill: none; stroke: var(--vf); stroke-width: 9; vector-effect: non-scaling-stroke; }
       .tag { position: absolute; left: 0; top: 0; font-size: 40px; line-height: 1; padding: 9px 16px 11px; white-space: nowrap; background: var(--vf); color: var(--vft); }
-      .ph { position: absolute; left: 120px; top: 1690px; font-size: 32px; line-height: 1.35; white-space: nowrap; }
       #root { --vf: var(--blue); --vft: #fff; }
       .panel { position: absolute; left: 0; top: 0; width: 100%; height: 700px; background: var(--fog); }
+      .ov .b { stroke-width: 11; } .ov .e { stroke: #fff; stroke-width: 19; stroke-linecap: square; }
       .hero, .big { color: var(--blue); } .line { color: var(--navy); }
     </style>
     <div id="root" data-composition-id="ai" data-width="1080" data-height="1920">
       <div id="ai-panel" class="panel"></div>
-      <svg class="ov" viewBox="0 0 1080 1920" data-layout-allow-overflow><g id="ai-vf-h"><g id="ai-vf-h-r"><path class="b" d="M1 21.5V1H21.5M78.5 1H99V21.5M99 78.5V99H78.5M21.5 99H1V78.5" /></g></g><g id="ai-vf-v"><g id="ai-vf-v-r"><path class="b" d="M1 21.5V1H21.5M78.5 1H99V21.5M99 78.5V99H78.5M21.5 99H1V78.5" /></g></g></svg>
+      <svg class="ov" viewBox="0 0 1080 1920" data-layout-allow-overflow><g id="ai-vf-h"><g id="ai-vf-h-r"><path class="b e" d="M1 21.5V1H21.5M78.5 1H99V21.5M99 78.5V99H78.5M21.5 99H1V78.5" /><path class="b" d="M1 21.5V1H21.5M78.5 1H99V21.5M99 78.5V99H78.5M21.5 99H1V78.5" /></g></g><g id="ai-vf-v"><g id="ai-vf-v-r"><path class="b e" d="M1 21.5V1H21.5M78.5 1H99V21.5M99 78.5V99H78.5M21.5 99H1V78.5" /><path class="b" d="M1 21.5V1H21.5M78.5 1H99V21.5M99 78.5V99H78.5M21.5 99H1V78.5" /></g></g></svg>
       <div id="ai-tag-h" class="tag">HUMAN</div>
       <div id="ai-tag-v" class="tag">VEHICLE</div>
       <div id="ai-l1" class="clip txt big" data-start="1.8" data-duration="2.2" data-track-index="2"><span id="ai-l1-t">Fewer false</span></div>
       <div id="ai-l2" class="clip txt big" data-start="1.8" data-duration="2.2" data-track-index="2" style="top:427px"><span id="ai-l2-t">alarms.</span></div>
-      <div id="ai-ph" class="clip ph" data-start="0" data-duration="4" data-track-index="3" data-layout-ignore style="color:#2f3842">Higgsfield clip 2, continues<br />At the gate: a person walks in, then a van</div>
     </div>
     <script>
       {
         const tl = gsap.timeline({ paused: true });
-        // viewfinder state: x, y, side (the drawing is a 100-unit square)
-        const box = (x, y, s) => ({ x, y, scale: s / 100 });
+        // viewfinder state: x, y, width, height (the drawing is a 100-unit square)
+        const box = (x, y, w, h = w) => ({ x, y, scaleX: w / 100, scaleY: h / 100 });
+        // keys that follow something in the footage, already measured frame by frame
+        const follow = (rows) => rows.map(([t, ...b]) => [t, box(...b), 0.1, "none"]);
         // keys: [time, state, duration, ease]; every move states both ends, so seeking is exact
         const path = (el, keys) => {
           tl.set(el, { svgOrigin: "0 0", ...keys[0][1] }, 0);
@@ -45,11 +46,21 @@
         const out = (el, t, d = 0.15) => tl.fromTo(el, { opacity: 1 }, { opacity: 0, duration: d, ease: "power2.in", immediateRender: false }, t);
         // the panel lifts so the gate fills the frame, then drops back with the claim
         path("#ai-panel", [[0, { y: 0 }], [0.02, { y: -710 }, 0.4, "power3.inOut"], [1.75, { y: 0 }, 0.4, "expo.out"]]);
-        // one viewfinder splits in two
-        path("#ai-vf-h", [[0, box(400, 990, 300)], [0.5, box(120, 990, 250), 0.35, "expo.out"]]);
-        path("#ai-vf-v", [[0, box(400, 990, 300)], [1.1, box(430, 830, 450), 0.35, "expo.out"]]);
-        tl.set("#ai-tag-h", { x: 120, y: 922 }, 0); tl.set("#ai-tag-v", { x: 430, y: 762 }, 0);
-        wipe("#ai-tag-h", 0.8, 0.18); wipe("#ai-tag-v", 1.4, 0.18);
+        // one viewfinder splits in two; each half then follows its subject in the footage
+        const MAN = [[0.9, 76.0, 914, 190, 330], [1.0, 92.6, 914, 190, 330], [1.1, 109.2, 914, 190, 330], [1.2, 125.8, 914, 190, 330], [1.3, 142.4, 914, 190, 330], [1.4, 159.0, 914, 190, 330], [1.5, 175.6, 914, 190, 330], [1.6, 192.2, 914, 190, 330], [1.7, 208.8, 914, 190, 330], [1.8, 225.4, 914, 190, 330], [1.9, 242.0, 914, 190, 330], [2.0, 258.6, 914, 190, 330], [2.1, 275.2, 914, 190, 330], [2.2, 291.8, 914, 190, 330], [2.3, 308.4, 914, 190, 330], [2.4, 325.0, 914, 190, 330], [2.5, 341.6, 914, 190, 330], [2.6, 358.2, 914, 190, 330], [2.7, 374.8, 914, 190, 330], [2.8, 391.4, 914, 190, 330], [2.9, 408.0, 914, 190, 330], [3.0, 424.6, 914, 190, 330], [3.1, 441.2, 914, 190, 330], [3.2, 457.8, 914, 190, 330], [3.3, 474.4, 914, 190, 330], [3.4, 491.0, 914, 190, 330], [3.5, 507.6, 914, 190, 330], [3.6, 524.2, 914, 190, 330], [3.7, 540.8, 914, 190, 330], [3.8, 557.4, 914, 190, 330], [3.9, 574.0, 914, 190, 330]];
+        const VAN = [[1.5, 399.4, 950, 666.6, 372], [1.6, 359.8, 950, 698.7, 372], [1.7, 320.2, 950, 696.4, 372], [1.8, 280.6, 950, 694.2, 372], [1.9, 241.0, 950, 692.0, 372], [2.0, 199.4, 950, 690.4, 372], [2.1, 157.8, 950, 688.8, 372], [2.2, 116.2, 950, 687.2, 372], [2.3, 74.6, 950, 685.6, 372], [2.4, 33.0, 950, 684.0, 372], [2.5, 14.0, 950, 661.2, 372], [2.6, 14.0, 950, 619.4, 372], [2.7, 14.0, 950, 577.6, 372], [2.8, 14.0, 950, 535.8, 372], [2.9, 14.0, 950, 494.0, 372], [3.0, 14.0, 950, 453.2, 372], [3.1, 14.0, 950, 412.4, 372], [3.2, 14.0, 950, 371.6, 372], [3.3, 14.0, 950, 330.8, 372], [3.4, 14.0, 950, 290.0, 372]];
+        path("#ai-vf-h", [[0, box(164.8, 738.0, 750.5, 418.2)], [0.6, box(59.4, 914, 190, 330), 0.3, "expo.out"], ...follow(MAN)]);
+        path("#ai-vf-v", [[0, box(164.8, 738.0, 750.5, 418.2)], [1.15, box(439.0, 950, 627.0, 372), 0.35, "expo.out"], ...follow(VAN)]);
+        const tagKeys = (rows, dy) => rows.map(([t, x, y]) => [t, { x: Math.max(65, x), y: y - dy }, 0.1, "none"]);
+        path("#ai-tag-h", [[0, { x: 65, y: 852 }], ...tagKeys(MAN, 62)]);
+        path("#ai-tag-v", [[0, { x: 439.0, y: 888 }], ...tagKeys(VAN, 62)]);
+        wipe("#ai-tag-h", 0.9, 0.18); wipe("#ai-tag-v", 1.5, 0.18);
+        // the van passes in front of the worker, so his box lets go, then locks on again
+        out(["#ai-vf-h", "#ai-tag-h"], 1.64, 0.1);
+        out(["#ai-vf-v", "#ai-tag-v"], 3.4, 0.1);
+        tl.fromTo("#ai-vf-h", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none", immediateRender: false }, 3.2);
+        tl.fromTo("#ai-vf-h-r", { scale: 1.5, svgOrigin: "50 50" }, { scale: 1, duration: 0.25, ease: "expo.out", immediateRender: false }, 3.2);
+        tl.fromTo("#ai-tag-h", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none", immediateRender: false }, 3.35);
         focus("#ai-l1-t", 2.0); focus("#ai-l2-t", 2.15);
         window.__timelines["ai"] = tl;
       }

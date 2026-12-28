@@ -15,19 +15,18 @@
       .ov { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
       .ov .b { fill: none; stroke: var(--vf); stroke-width: 9; vector-effect: non-scaling-stroke; }
       .tag { position: absolute; left: 0; top: 0; font-size: 40px; line-height: 1; padding: 9px 16px 11px; white-space: nowrap; background: var(--vf); color: var(--vft); }
-      .ph { position: absolute; left: 120px; top: 1690px; font-size: 32px; line-height: 1.35; white-space: nowrap; }
       .txt { color: #fff; }
       #pr-lens { position: absolute; inset: 0; overflow: hidden; }
       #pr-world { position: absolute; left: 0; top: 0; width: 2000px; height: 2000px; }
       #pr-cam { position: absolute; left: 0; top: 0; width: 2000px; height: 2000px; }
       /* the last frame of clip 1, seen in the glass */
-      #pr-yard { position: absolute; left: 405px; top: 949px; width: 90px; height: 154px; border-radius: 50%; background: #3a4149; }
+      #pr-yard { position: absolute; left: 405px; top: 949px; width: 90px; height: 154px; border-radius: 50%; }
       #pr-name { top: 288px; font-size: 112px; }
       #pr-model { top: 540px; }
     </style>
     <div id="root" data-composition-id="product" data-width="1080" data-height="1920">
       <div class="fill" style="background: var(--navy)"></div>
-      <div id="pr-lens"><div id="pr-world" data-layout-allow-overflow><img id="pr-cam" src="assets/renders/TI4312DVZK_hero-3q.png" alt="Hi-Focus 2MP Vandal Bullet" /><div id="pr-yard"></div></div></div>
+      <div id="pr-lens"><div id="pr-world" data-layout-allow-overflow><img id="pr-cam" src="assets/renders/TI4312DVZK_hero-3q.png" alt="Hi-Focus 2MP Vandal Bullet" /><img id="pr-yard" src="assets/footage/clip-1-last-frame.jpg" alt="" /></div></div>
       <svg class="ov" viewBox="0 0 1080 1920" data-layout-allow-overflow><g id="pr-vf"><g id="pr-vf-r"><path class="b" d="M1 21.5V1H21.5M78.5 1H99V21.5M99 78.5V99H78.5M21.5 99H1V78.5" /></g></g></svg>
       <div id="pr-name" class="clip txt line" data-start="1.2" data-duration="2.3" data-track-index="2"><span id="pr-name-t">2MP<br />Vandal Bullet</span></div>
       <div id="pr-model" class="clip txt small" data-start="1.2" data-duration="2.3" data-track-index="2"><span id="pr-model-t">HC-IPC-TI4312DVZK-N8-O</span></div>
@@ -35,8 +34,10 @@
     <script>
       {
         const tl = gsap.timeline({ paused: true });
-        // viewfinder state: x, y, side (the drawing is a 100-unit square)
-        const box = (x, y, s) => ({ x, y, scale: s / 100 });
+        // viewfinder state: x, y, width, height (the drawing is a 100-unit square)
+        const box = (x, y, w, h = w) => ({ x, y, scaleX: w / 100, scaleY: h / 100 });
+        // keys that follow something in the footage, already measured frame by frame
+        const follow = (rows) => rows.map(([t, ...b]) => [t, box(...b), 0.1, "none"]);
         // keys: [time, state, duration, ease]; every move states both ends, so seeking is exact
         const path = (el, keys) => {
           tl.set(el, { svgOrigin: "0 0", ...keys[0][1] }, 0);

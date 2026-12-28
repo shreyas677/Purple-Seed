@@ -15,26 +15,26 @@
       .ov { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
       .ov .b { fill: none; stroke: var(--vf); stroke-width: 9; vector-effect: non-scaling-stroke; }
       .tag { position: absolute; left: 0; top: 0; font-size: 40px; line-height: 1; padding: 9px 16px 11px; white-space: nowrap; background: var(--vf); color: var(--vft); }
-      .ph { position: absolute; left: 120px; top: 1690px; font-size: 32px; line-height: 1.35; white-space: nowrap; }
       #root { --vf: var(--blue); --vft: #fff; }
       .panel { position: absolute; left: 0; top: 0; width: 100%; height: 700px; background: var(--fog); }
+      .ov .b { stroke-width: 11; } .ov .e { stroke: #fff; stroke-width: 19; stroke-linecap: square; }
       .hero, .big { color: var(--blue); } .line { color: var(--navy); }
       #zm-tag { font-size: 56px; font-variant-numeric: tabular-nums; }
     </style>
     <div id="root" data-composition-id="zoom" data-width="1080" data-height="1920">
       <div id="zm-panel" class="panel"></div>
-      <svg class="ov" viewBox="0 0 1080 1920" data-layout-allow-overflow><g id="zm-vf"><g id="zm-vf-r"><path class="b" d="M1 21.5V1H21.5M78.5 1H99V21.5M99 78.5V99H78.5M21.5 99H1V78.5" /></g></g></svg>
+      <svg class="ov" viewBox="0 0 1080 1920" data-layout-allow-overflow><g id="zm-vf"><g id="zm-vf-r"><path class="b e" d="M1 21.5V1H21.5M78.5 1H99V21.5M99 78.5V99H78.5M21.5 99H1V78.5" /><path class="b" d="M1 21.5V1H21.5M78.5 1H99V21.5M99 78.5V99H78.5M21.5 99H1V78.5" /></g></g></svg>
       <div id="zm-tag" class="tag">102.9°</div>
       <div id="zm-num" class="clip txt hero" data-start="0" data-duration="4.5" data-track-index="2"><span id="zm-num-t">5×</span></div>
       <div id="zm-line" class="clip txt line" data-start="0" data-duration="4.5" data-track-index="2"><span id="zm-line-t">motorised zoom</span></div>
-      <div id="zm-ph1" class="clip ph" data-start="0" data-duration="2" data-track-index="3" data-layout-ignore style="color:#2f3842">Higgsfield clip 2<br />Day yard, full width</div>
-      <div id="zm-ph2" class="clip ph" data-start="2" data-duration="2.5" data-track-index="3" data-layout-ignore style="color:#2f3842">Higgsfield clip 2, continues<br />Zoomed in to the gate</div>
     </div>
     <script>
       {
         const tl = gsap.timeline({ paused: true });
-        // viewfinder state: x, y, side (the drawing is a 100-unit square)
-        const box = (x, y, s) => ({ x, y, scale: s / 100 });
+        // viewfinder state: x, y, width, height (the drawing is a 100-unit square)
+        const box = (x, y, w, h = w) => ({ x, y, scaleX: w / 100, scaleY: h / 100 });
+        // keys that follow something in the footage, already measured frame by frame
+        const follow = (rows) => rows.map(([t, ...b]) => [t, box(...b), 0.1, "none"]);
         // keys: [time, state, duration, ease]; every move states both ends, so seeking is exact
         const path = (el, keys) => {
           tl.set(el, { svgOrigin: "0 0", ...keys[0][1] }, 0);
@@ -45,11 +45,15 @@
         const stamp = (el, t) => tl.fromTo(el, { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, transformOrigin: "0% 60%", duration: 0.2, ease: "expo.out" }, t);
         const out = (el, t, d = 0.15) => tl.fromTo(el, { opacity: 1 }, { opacity: 0, duration: d, ease: "power2.in", immediateRender: false }, t);
         tl.fromTo("#zm-panel", { y: -700 }, { y: 0, duration: 0.35, ease: "expo.out" }, 0);
-        // the zoom runs from 2 s to 3.7 s: brackets, label and angle share one move
-        path("#zm-vf", [[0, box(-460, 60, 2000)], [0, box(120, 830, 840), 0.5, "expo.out"], [2, box(400, 990, 300), 1.7, "power2.inOut"]]);
-        path("#zm-tag", [[0, { x: 120, y: 738 }], [2, { x: 400, y: 898 }, 1.7, "power2.inOut"]]);
-        const angle = { v: 102.9 }, label = document.getElementById("zm-tag");
-        tl.fromTo(angle, { v: 102.9 }, { v: 31.4, duration: 1.7, ease: "power2.inOut", immediateRender: false, onUpdate: () => { label.textContent = angle.v.toFixed(1) + "°"; } }, 2);
+        // the whole yard, then a lock on the gate; from 1.8 s the brackets follow the gate as the lens zooms
+        const GATE = [[1.8, 507.8, 1006.3, 186.7, 113.9], [1.9, 503.9, 1003.4, 193.5, 117.6], [2.0, 498.8, 999.6, 202.3, 122.4], [2.1, 491.3, 993.8, 215.4, 129.5], [2.2, 481.3, 986.0, 232.5, 138.7], [2.3, 469.7, 976.9, 252.3, 149.7], [2.4, 458.2, 967.7, 271.7, 160.2], [2.5, 441.7, 954.7, 299.7, 175.2], [2.6, 422.4, 939.5, 331.8, 192.7], [2.7, 401.3, 923.8, 366.4, 211.5], [2.8, 383.7, 909.0, 394.9, 227.2], [2.9, 358.9, 890.5, 435.0, 248.6], [3.0, 332.9, 870.3, 477.2, 271.6], [3.1, 307.1, 850.2, 519.4, 294.3], [3.2, 286.0, 832.4, 554.5, 313.3], [3.3, 262.5, 814.3, 593.0, 333.7], [3.4, 239.3, 796.0, 631.2, 354.4], [3.5, 218.3, 780.4, 665.1, 372.3], [3.6, 202.6, 768.3, 690.4, 385.4], [3.7, 190.2, 758.0, 710.8, 396.3], [3.8, 179.1, 749.2, 728.4, 405.8], [3.9, 172.7, 744.4, 738.7, 411.4], [4.0, 169.4, 741.9, 743.6, 414.2], [4.1, 166.5, 739.4, 748.0, 416.7], [4.2, 165.2, 738.6, 749.8, 417.8], [4.3, 164.9, 738.1, 750.5, 418.2], [4.4, 164.8, 738.0, 750.5, 418.2]];
+        path("#zm-vf", [[0, box(-460, 60, 2000)], [0, box(120, 745, 840, 410), 0.5, "expo.out"], [1.5, box(510.5, 1008.3, 181.5, 111.0), 0.3, "power3.inOut"], ...follow(GATE)]);
+        path("#zm-tag", [[0, { x: 120, y: 1165 }], [1.5, { x: 510.5, y: 1129.3 }, 0.3, "power3.inOut"], ...GATE.map(([t, x, y, w, h]) => [t, { x, y: y + h + 10 }, 0.1, "none"])]);
+        // angle of view worked out from how much the picture has grown
+        const ANGLE = [[1.6, 102.9], [1.7, 102.7], [1.8, 101.7], [1.9, 100.0], [2.0, 97.9], [2.1, 95.2], [2.2, 91.3], [2.3, 86.7], [2.4, 81.8], [2.5, 77.4], [2.6, 71.7], [2.7, 66.1], [2.8, 60.8], [2.9, 57.0], [3.0, 52.3], [3.1, 48.1], [3.2, 44.5], [3.3, 41.9], [3.4, 39.3], [3.5, 37.1], [3.6, 35.3], [3.7, 34.0], [3.8, 33.1], [3.9, 32.3], [4.0, 31.9], [4.1, 31.7], [4.2, 31.5], [4.3, 31.4], [4.4, 31.4], [4.5, 31.4]];
+        const label = document.getElementById("zm-tag"), clock = { t: 0 };
+        const angleAt = (t) => { let i = ANGLE.findIndex((a) => a[0] > t); if (i === 0) return ANGLE[0][1]; if (i < 0) return ANGLE[ANGLE.length - 1][1]; const [a, b] = [ANGLE[i - 1], ANGLE[i]]; return a[1] + ((b[1] - a[1]) * (t - a[0])) / (b[0] - a[0]); };
+        tl.fromTo(clock, { t: 0 }, { t: 4.5, duration: 4.5, ease: "none", onUpdate: () => { label.textContent = angleAt(clock.t).toFixed(1) + "°"; } }, 0);
         wipe("#zm-tag", 0.45, 0.18); out("#zm-tag", 4.35, 0.12);
         stamp("#zm-num-t", 0.2); wipe("#zm-line-t", 0.5);
         out("#zm-num-t", 4.33); out("#zm-line-t", 4.28);
