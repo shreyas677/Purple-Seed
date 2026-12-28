@@ -1,0 +1,44 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+@page{size:1920px 1080px;margin:0}
+body{font-family:var(--body);color:var(--navy);background:#fff}
+.pg{width:1920px;height:1080px;padding:36px 64px 0;background:#fff;position:relative;break-after:page;overflow:hidden}
+.pg:last-child{break-after:auto}
+header{display:flex;align-items:center;gap:28px;height:56px;margin-bottom:22px}
+header img{height:50px}header h1{font-family:var(--head);font-weight:600;font-size:30px}
+header span{margin-left:auto;font-size:20px;color:var(--steel)}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:40px}
+.sh{width:390px;height:693px;display:block;outline:2px solid #c3ccd4}
+.c h3{font-family:var(--head);font-weight:600;font-size:24px;margin:16px 0 6px;display:flex;justify-content:space-between;width:390px}
+.c h3 i{font:500 19px/1.5 var(--body);color:var(--steel)}
+.c p{font-size:19px;line-height:1.4;margin-bottom:6px}.c p.v{font-weight:600;color:#076ea8}
+.note{align-self:start;font-size:22px;line-height:1.45}.note h3{display:block;font-size:28px;margin-top:0}.note p{font-size:21px;margin-bottom:16px}
+.g{display:grid;grid-template-columns:150px 1fr;gap:0 40px;border-top:2px solid #c3ccd4;padding:22px 0}
+.g .k{font-family:var(--head);font-weight:700;font-size:72px;line-height:1;color:var(--blue)}
+.g h3{font-family:var(--head);font-weight:600;font-size:28px;margin-bottom:8px}.g p{font-size:22px;line-height:1.45;max-width:1480px}
+.rules{border-top:2px solid #c3ccd4;padding-top:20px;font-size:22px;line-height:1.5}
+</style><body><script>
+const P=[[
+['01_hook','1 Hook','0:00–0:02.5','“There’s someone in this shot.”','The viewfinder drifts across black, hunting. It never settles.','Low hum, near silence.'],
+['02_spotted','2 Spotted','0:02.5–0:06','“Eighty metres out. Total darkness. Spotted.”','Infrared lifts the picture to grey. The viewfinder snaps to the watchman, who raises a hand.','Focus-lock click on the snap.'],
+['03a_lens','3A Lens','0:06–0:07','(voice starts under)','We fly backwards out of the yard, through the lens glass.','Whoosh. Music starts.'],
+['03b_product','3B Product','0:07–0:09.5','“Meet the Hi-Focus two-megapixel vandal bullet.”','The pull-back lands on the full camera. Brackets close in around it.','Click, then beat.'],
+],[
+['04a_zoom-wide','4A Zoom, wide','0:09.5–0:11.5','“Five-x motorised zoom.”','Whole yard in view. Brackets sit at the edges.','Lens motor starts.'],
+['04b_zoom-tight','4B Zoom, tight','0:11.5–0:14','“From the whole yard to one gate.”','Brackets tighten to the gate and the picture follows. The angle counts down from 102.9° to 31.4°.','Motor stops with a click.'],
+['05_ai','5 AI','0:14–0:18','“It knows a person from a vehicle. So, fewer false alarms.”','A person, then a van. Each gets its own brackets and label.','One click for each label.'],
+['06a_impact','6A Impact','0:18–0:20','“Hit it.”','A hard hit knocks the brackets sideways. The camera does not move. The brackets settle back.','Heavy metal thud.'],
+],[
+['06b_rain','6B Rain','0:20–0:22','“Soak it. It keeps watching.”','Same framing. Rain sweeps through, breaking on the hood.','Downpour, music dips.'],
+['07_specs','7 Specs','0:22–0:25','(music only)','Slow push along the camera. One line lands on each beat.','Four beats.'],
+['08_close','8 Close','0:25–0:29','“Hi-Focus. Enhancing your sixth sense.”','Brackets close in and hold around the logo. The logo fades in whole.','Final click. Music ends.'],
+]];
+const head=(t,n)=>`<header><img src="../../assets/brand/logo_blue-text_original.png"><h1>${t}</h1><span>Storyboard v1, page ${n} of 4</span></header>`;
+let h=P.map((p,i)=>`<section class="pg" data-n="${i+1}">${head('Reel: “Spotted”',i+1)}<div class="row">${p.map(f=>`<div class="c"><img class="sh" src="../frames/${f[0]}.png"><h3>${f[1]}<i>${f[2]}</i></h3><p class="v">${f[3]}</p><p>${f[4]}</p><p style="color:var(--steel)">${f[5]}</p></div>`).join('')}${i==2?`<div class="c note"><h3>Reading the board</h3><p>Blank areas are the Higgsfield scenes. The last page lists what goes in each one.</p><p>The logo is the original file from the Hi-Focus style guide. In the approved script, the brackets turned into the “O” of the logo. They now frame it instead, so the logo is never altered.</p><p>The camera is always the original Hi-Focus render.</p><p>All wording sits clear of Instagram’s own buttons and captions.</p></div>`:''}</div></section>`).join('');
+h+=`<section class="pg" data-n="4">${head('Higgsfield shots',4)}
+<div class="g"><div class="k">A</div><div><h3>Night yard. Scenes 1 and 2, 6 seconds</h3><p>Vertical 9:16. High fixed security-camera view of a large industrial yard at night, looking down towards a closed steel gate about 80 metres away. Black-and-white infrared look, soft grain, light falling off towards the edges. A night watchman in uniform stands beside the gate, small in the frame, face not readable. He slowly raises one hand towards the camera. Locked-off camera, no movement.</p></div></div>
+<div class="g"><div class="k">B</div><div><h3>Day yard, wide to gate. Scene 4, 4.5 seconds</h3><p>Vertical 9:16. The same yard and the same high fixed view in clear daylight, full colour, cool neutral tones. A smooth optical zoom, with no change in camera position, from the whole yard to the steel gate.</p></div></div>
+<div class="g"><div class="k">C</div><div><h3>Person and van. Scene 5, 4 seconds</h3><p>Vertical 9:16. Closer daytime view of the same gate. A worker walks in from the left. A plain white van drives in from the right and passes behind. Both stay fully in frame. Locked-off camera.</p></div></div>
+<div class="rules"><p><b>For all three:</b> start from one approved still of the yard, so the location matches in every shot. No text, no logos, no number plates.</p><p><b>Never generated:</b> the camera and the Hi-Focus logo. Both come only from the original files.</p></div></section>`;
+document.body.innerHTML=h;
+</script>

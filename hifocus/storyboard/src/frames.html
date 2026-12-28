@@ -1,0 +1,71 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+body{background:#444;display:flex;gap:40px;flex-wrap:wrap}
+.f{position:relative;width:1080px;height:1920px;overflow:hidden;flex:none;font-family:var(--body)}
+.dark{background:radial-gradient(900px 900px at 50% 50%,#1b2a3e 0,#0e1723 75%);color:var(--fog)}
+.light{background:var(--fog);color:var(--navy)}
+.f>*{position:absolute}
+h2{font-family:var(--head);font-weight:700;font-size:112px;line-height:1.04;letter-spacing:-.015em;left:80px;right:80px;top:284px}
+.light h2{color:var(--blue)}
+.sub{font-size:46px;line-height:1.25;left:80px;right:80px}
+.plate{inset:0}
+.ph{font-size:30px;font-weight:500;line-height:1.35;left:80px;bottom:120px}
+.ph b{display:block;font-weight:600}
+.tag{font-size:32px;font-weight:600;padding:6px 16px;white-space:nowrap}
+.num{font-family:var(--head);font-weight:700;letter-spacing:-.02em}
+svg{overflow:visible}
+.spec{font-family:var(--head);font-weight:600;font-size:60px;left:80px;right:80px;border-top:3px solid rgba(238,242,245,.22);padding-top:24px;height:118px}
+.btn{background:var(--blue);color:#fff;font-weight:500;font-size:46px;padding:20px 48px}
+</style><body><script>
+const R='../../assets/renders/TI4312DVZK_',B='../../assets/brand/';
+const Y='#ffb547',BL='#0981c4';
+// Viewfinder: same proportions as the style guide's brand element (arm 20.5% of side, line 1%+)
+const vf=(x,y,s,c,{cross=0,op=1,rot=0,w}={})=>{const a=s*.205,t=w||Math.max(5,s*.0125),h=t/2,p=[];
+ for(const[sx,sy]of[[0,0],[1,0],[1,1],[0,1]]){const X=sx*s+(sx?-h:h),Y0=sy*s+(sy?-h:h),dx=sx?-a:a,dy=sy?-a:a;p.push(`M${X+dx} ${Y0}H${X}V${Y0+dy}`)}
+ if(cross){const m=s/2,g=s*.033,l=s*.068;p.push(`M${m} ${m-g-l}v${l}M${m} ${m+g}v${l}M${m-g-l} ${m}h${l}M${m+g} ${m}h${l}`)}
+ return `<svg style="left:${x}px;top:${y}px;opacity:${op};transform:rotate(${rot}deg)" width="${s}" height="${s}"><path d="${p.join('')}" fill="none" stroke="${c}" stroke-width="${t}"/></svg>`};
+const tag=(x,y,t,bg,fg)=>`<div class="tag" style="left:${x}px;top:${y}px;background:${bg};color:${fg}">${t}</div>`;
+const img=(n,l,t,w,x='')=>`<img src="${R}${n}.png" style="left:${l}px;top:${t}px;width:${w}px;${x}">`;
+const ph=(s,d,c)=>`<div class="ph" style="color:${c}"><b>Higgsfield shot ${s}</b>${d}</div>`;
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const rain=(n,o)=>{let p='';for(let i=0;i<n;i++){const x=rnd()*1300-60,y=rnd()*2000-80,l=60+rnd()*130;p+=`<path d="M${x} ${y}l${-l*.17} ${l}" stroke-opacity="${(.12+rnd()*o).toFixed(2)}" stroke-width="${(1.5+rnd()*2.2).toFixed(1)}"/>`}return `<svg style="left:0;top:0" width="1080" height="1920" stroke="#eef2f5" stroke-linecap="round">${p}</svg>`};
+const wedge=(deg,c,op)=>{const r=230,a=deg/2*Math.PI/180;return `<path d="M0 0L${-r*Math.sin(a)} ${-r*Math.cos(a)}A${r} ${r} 0 0 1 ${r*Math.sin(a)} ${-r*Math.cos(a)}Z" fill="${c}" fill-opacity="${op}"/>`};
+const side=.5596,sx=25,sy=480; // profile camera: mount sits flush on the right edge of frame
+const F={
+'01_hook':['dark',`<div class="plate" style="background:#070c13"></div>
+ ${vf(150,760,430,Y,{cross:1,op:.16})}${vf(330,900,430,Y,{cross:1,op:.36})}${vf(520,1010,430,Y,{cross:1})}
+ <h2>There’s someone<br>in this shot.</h2>
+ <div class="sub" style="top:548px;font-size:36px;font-weight:500;color:#b8c2cc"><span style="display:inline-block;width:20px;height:20px;border-radius:50%;background:${Y};margin-right:16px"></span>REC</div>
+ ${ph('A','Night yard, before infrared: almost black','#8d99a6')}`],
+'02_spotted':['dark',`<div class="plate" style="background:#343a41"></div>
+ ${vf(600,900,250,Y,{w:7})}${tag(600,836,'HUMAN',Y,'#0e1723')}
+ <h2>80 m.<br>Total darkness.</h2><div class="sub" style="top:540px">Smart IR</div>
+ ${ph('A','Same shot, infrared on: small watchman by the gate raises a hand','#d3dae0')}`],
+'03a_lens':['dark',`${img('hero-3q',-430,-840,3600)}${vf(63,728,560,Y,{w:8})}`],
+'03b_product':['dark',`${vf(70,520,940,Y,{w:9})}${img('hero-3q',-40,410,1160)}
+ <h2 style="font-size:100px">2MP Vandal Bullet</h2><div class="sub" style="top:408px;font-size:40px;color:#b8c2cc">HC-IPC-TI4312DVZK-N8-O</div>`],
+'04a_zoom-wide':['light',`<div class="plate" style="top:760px;background:#cfd7de"></div>${vf(100,810,880,BL,{w:10})}
+ <h2>5× motorised<br>zoom</h2><div class="num" style="left:80px;top:566px;font-size:120px;line-height:1">102.9°</div>
+ <svg style="left:800px;top:704px" width="1" height="1">${wedge(102.9,BL,.28)}</svg>
+ ${ph('B','Day yard, full width','#414b57')}`],
+'04b_zoom-tight':['light',`<div class="plate" style="top:760px;background:#cfd7de"></div>${vf(100,810,880,BL,{w:10,op:.22})}${vf(380,960,330,BL,{w:9})}
+ <h2>5× motorised<br>zoom</h2><div class="num" style="left:80px;top:566px;font-size:120px;line-height:1">31.4°</div>
+ <svg style="left:800px;top:704px" width="1" height="1">${wedge(102.9,BL,.1)}${wedge(31.4,BL,1)}</svg>
+ ${ph('B','Same shot, pushed in to the gate','#414b57')}`],
+'05_ai':['light',`<div class="plate" style="top:760px;background:#cfd7de"></div>
+ ${vf(90,900,320,BL,{w:9})}${tag(90,836,'HUMAN',BL,'#fff')}${vf(490,860,500,BL,{w:9})}${tag(490,796,'VEHICLE',BL,'#fff')}
+ <h2>Fewer false<br>alarms.</h2><div class="sub" style="top:548px">Knows a person from a vehicle</div>
+ ${ph('C','At the gate: one person walks, one van passes','#414b57')}`],
+'06a_impact':['dark',`${vf(30,650,780,Y,{w:9,op:.2})}${vf(66,664,780,Y,{w:9,rot:6})}${img('profile-facing-left',sx,sy,2000*side)}
+ <svg style="left:0;top:0" width="1080" height="1920" fill="#eef2f5">${Array.from({length:26},()=>{const a=Math.PI*(1.02+rnd()*.62),d=40+rnd()*230,s=4+rnd()*13;return `<path transform="translate(${250+Math.cos(a)*d} ${878+Math.sin(a)*d*.8}) rotate(${rnd()*180})" d="M0 0l${s} ${s*.3}l${-s*.5} ${s*.8}Z" opacity="${(1-d/330).toFixed(2)}"/>`}).join('')}</svg>
+ <div class="num" style="left:72px;top:286px;font-size:230px;line-height:1">IK10</div><div class="sub" style="top:512px;font-size:54px">Vandal-resistant</div>`],
+'06b_rain':['dark',`${rain(150,.2)}${vf(30,650,780,Y,{w:9})}${img('profile-facing-left',sx,sy,2000*side)}${rain(90,.45)}
+ <svg style="left:0;top:0" width="1080" height="1920" fill="#eef2f5" stroke="none">${Array.from({length:70},()=>{const nx=125+rnd()*950,X=sx+nx*side,Y0=sy+(728+(nx-117)*.036)*side-2,h=rnd()*rnd()*34;return `<circle cx="${X}" cy="${Y0-h}" r="${1.4+rnd()*2.4}" opacity="${(.95-h/45).toFixed(2)}"/>`}).join('')}</svg>
+ <div class="num" style="left:72px;top:286px;font-size:230px;line-height:1">IP67</div><div class="sub" style="top:512px;font-size:54px">Weatherproof</div>`],
+'07_specs':['dark',`${['Two-way audio','120 dB WDR','microSD up to 512 GB','PoE'].map((t,i)=>`<div class="spec" style="top:${284+i*118}px">${t}</div>`).join('')}
+ ${img('hero-3q',-110,280,1980)}`],
+'08_close':['dark',`${vf(90,320,900,Y,{w:9})}<img src="${B}logo_white-text_original.png" style="left:205px;top:560px;width:670px">
+ <div style="left:0;right:0;top:850px;text-align:center"><span class="btn">Explore Now</span></div><div class="sub" style="top:972px;text-align:center;font-weight:500">hifocuscctv.com</div>`],
+};
+for(const k in F){const d=document.createElement('div');d.className='f '+F[k][0];d.id='f_'+k;d.innerHTML=F[k][1];document.body.append(d)}
+</script>

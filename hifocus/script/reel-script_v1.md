@@ -3,7 +3,7 @@
 **Product:** 2MP Vandal Bullet MVF Network Camera, HC-IPC-TI4312DVZK-N8-O
 **Format:** Instagram Reel, 1080 × 1920, 30 fps, 29 seconds
 **Audience:** business owners, facility managers, CCTV installers and dealers
-**Status:** v1, for review
+**Status:** v1, approved. Scene 8 adjusted to the logo rule below.
 
 ## The idea
 
@@ -22,7 +22,7 @@ The watchman keeps the tone reassuring. Hi-Focus describes its current campaign 
 | **5. AI** 0:14–0:18 | Same gate. A person and a van pass. Each gets its own viewfinder and label. | "It knows a person from a vehicle. So, fewer false alarms." | **Fewer false alarms.** / tags: HUMAN, VEHICLE |
 | **6. Tough** 0:18–0:22 | Camera in profile. A hard impact shakes the frame; the camera holds. Cut to heavy rain running off the hood. | "Hit it. Soak it. It keeps watching." | **IK10 vandal-resistant** then **IP67 weatherproof** |
 | **7. Specs** 0:22–0:25 | Slow push along the camera. Four lines land on the beat. | *(music only)* | Two-way audio / 120 dB WDR / microSD up to 512 GB / PoE |
-| **8. Close** 0:25–0:29 | The viewfinder closes in and its crosshair becomes the "O" in the Hi-Focus logo. | "Hi-Focus. Enhancing your sixth sense." | Logo + tagline / **Explore Now** / hifocuscctv.com |
+| **8. Close** 0:25–0:29 | The viewfinder closes in and holds around the Hi-Focus logo, which fades in whole. | "Hi-Focus. Enhancing your sixth sense." | Logo + tagline / **Explore Now** / hifocuscctv.com |
 
 **Voiceover, straight through (about 50 words):**
 
@@ -56,6 +56,7 @@ Client's Instagram: @hifocusindia
 
 ## Brand rules applied
 
+- **Logo: original file only.** Never redrawn, recoloured, morphed or generated. The same goes for the camera renders.
 - Dark scenes use yellow viewfinders and a blue button; light scenes use blue viewfinders and a yellow button. This follows the guide's sample layouts (pp. 09–11).
 - Headlines in General Sans, supporting text in IBM Plex Sans. The guide shows three headline options (General Sans, Archivo, Barlow) without naming a winner.
 - Hi Focus Blue #0981C4, Graphite Navy #0E1723, Fog White #EEF2F5, Signal Yellow #FFB547.
@@ -87,4 +88,6 @@ An April 2026 price list hosted on IndiaMART was reported in search results as s
 ## Assets
 
 - **In hand:** three 2000 px transparent renders of this camera (three-quarter, left profile, right profile). They cover scenes 3, 6, 7 and 8. The three-quarter view holds up to about a 2× push-in on the lens.
-- **Needed:** night and daylight yard visuals for scenes 1, 2, 4 and 5; vector logo (the one in the style guide is only 640 px wide); General Sans font files; voiceover and music.
+- **Higgsfield:** night and daylight yard visuals for scenes 1, 2, 4 and 5. Prompts are on the last page of the storyboard.
+- **Needed:** the white logo as a transparent PNG or vector (the white version in the style guide is only 417 px wide); voiceover and music.
+- **Fonts:** General Sans comes from [Fontshare](https://www.fontshare.com/fonts/general-sans), free for commercial use including video and social media. Its licence does not allow passing the files on, so they are not stored in this repository.
