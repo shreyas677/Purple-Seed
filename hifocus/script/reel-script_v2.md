@@ -3,7 +3,7 @@
 **Product:** 2MP Vandal Bullet MVF Network Camera, HC-IPC-TI4312DVZK-N8-O
 **Format:** Instagram Reel, 1080 × 1920, 30 fps, 29 seconds
 **Audience:** business owners, facility managers, CCTV installers and dealers
-**Status:** v2, for approval. Uses two Higgsfield clips instead of three. Only the pictures in scenes 4 and 5 change; every spoken and on-screen word is as approved in v1.
+**Status:** v2, approved. Uses two Higgsfield clips instead of three. Only the pictures in scenes 4 and 5 change; every spoken and on-screen word is as approved in v1.
 
 ## The idea
 

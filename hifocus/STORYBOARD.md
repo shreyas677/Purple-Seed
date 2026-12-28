@@ -6,7 +6,7 @@ arc: Hook → Spotted → Product → Zoom → AI → Tough → Specs → Close
 audience: business owners, facility managers, CCTV installers and dealers
 ---
 
-Approved script: `script/reel-script_v1.md`. Blank plates are Higgsfield footage still to come.
+Approved script: `script/reel-script_v2.md`. Blank plates are Higgsfield footage still to come.
 
 ## Frame 1: Hook (0-2.5s)
 
@@ -56,7 +56,7 @@ The pull-back lands on the full camera. The viewfinder closes in around it.
 - voiceover: “Five-x motorised zoom.”
 - sound: Lens motor starts.
 
-The whole yard in daylight, with the viewfinder open wide.
+The whole yard in daylight, with the viewfinder open wide. One unbroken shot starts here.
 
 ## Frame 6: Zoom, tight (11.5-14s)
 
@@ -76,7 +76,7 @@ The viewfinder tightens to the gate and the picture follows. The angle counts do
 - voiceover: “It knows a person from a vehicle. So, fewer false alarms.”
 - sound: One click for each label.
 
-A person, then a van. Each gets its own viewfinder and label.
+No cut. A person walks in, then a van. The viewfinder splits in two and labels each one.
 
 ## Frame 8: Impact (18-20s)
 

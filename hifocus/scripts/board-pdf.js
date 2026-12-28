@@ -10,6 +10,6 @@ const path = require('path');
     missing: [...document.images].filter((i) => !i.naturalWidth).map((i) => i.src),
     overflow: [...document.querySelectorAll('.page')].map((e) => e.scrollHeight - 1080) }; });
   console.log(r);
-  await p.pdf({ path: path.join(root, 'storyboard/hi-focus_storyboard_v2.pdf'), width: '1920px', height: '1080px', printBackground: true });
+  await p.pdf({ path: path.join(root, 'storyboard/hi-focus_storyboard_v3.pdf'), width: '1920px', height: '1080px', printBackground: true });
   await b.close();
 })();
