@@ -5,6 +5,7 @@
 **Made in Higgsfield:** two clips, one take each. The limit was three.
 
 **Choices made while finishing**
+- In the opening the watchman is faintly visible in the dark while the viewfinder searches past him. Earlier drafts were fully black there by mistake.
 - The viewfinders follow the real footage: the watchman, the gate as the lens zooms, then the worker and the van.
 - The van passes in front of the worker, so his "HUMAN" box lets go and locks on again when he reappears.
 - The angle shown during the zoom (102.9° to 31.4°) is worked out from how much the picture grows. The gate grows 4.5 times, which is what those two angles give; "5×" is the figure on the product sheet.
