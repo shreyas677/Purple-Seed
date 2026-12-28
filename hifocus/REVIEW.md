@@ -1,4 +1,6 @@
-# Draft 3 review
+# Final reel review
+
+**Status:** draft 3 approved. The final export is the same film at a higher quality setting.
 
 **What it is:** the complete 29-second reel: both Higgsfield clips, the approved narrator (voice A), music and effects. Nothing is blank any more.
 
@@ -17,7 +19,7 @@
 
 **Sound was measured, not heard:** -15.6 LUFS overall, peak -1.4 dB, voice about 10 dB above the music. Someone should listen once on a phone before it goes to the client.
 
-**Still needed**
+**Still needed before publishing**
 - A larger or vector white logo. The current file is 417 px wide and is shown at that size.
 - Client approval of the spec-to-part pairings in scene 7 (the viewfinder points at the front, lens, body and mount).
 - A person to confirm on the live pages that Higgsfield and Epidemic Sound licences cover this client's use.
