@@ -1,0 +1,40 @@
+<template>
+    <style>
+      @font-face { font-family: "General Sans"; font-weight: 700; src: url("assets/fonts/general-sans-700.woff2"); }
+      @font-face { font-family: "General Sans"; font-weight: 600; src: url("assets/fonts/general-sans-600.woff2"); }
+      @font-face { font-family: "IBM Plex Sans"; font-weight: 500; src: url("assets/fonts/ibm-plex-sans-latin-500-normal.woff2"); }
+      #root { position: absolute; inset: 0; overflow: hidden; font-family: "IBM Plex Sans", sans-serif; font-weight: 500;
+        --blue: #0981c4; --navy: #0e1723; --fog: #eef2f5; --carbon: #171c22; --steel: #5e6977; --yellow: #ffb547; }
+      .fill { position: absolute; inset: 0; }
+      .hero, .line { position: absolute; left: 120px; font-family: "General Sans", sans-serif; font-weight: 700; white-space: nowrap; }
+      .hero { top: 292px; font-size: 250px; line-height: 1; letter-spacing: -0.03em; margin-left: -10px; }
+      .line { top: 544px; font-size: 92px; line-height: 1.05; letter-spacing: -0.015em; }
+      .small { position: absolute; left: 120px; font-size: 42px; line-height: 1.25; }
+      .vf { position: absolute; left: 0; top: 0; width: 100px; height: 100px; }
+      .vf svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+      .vf path { fill: none; stroke: var(--vf, var(--yellow)); stroke-width: 9; vector-effect: non-scaling-stroke; }
+      .tag { position: absolute; font-size: 40px; font-weight: 500; line-height: 1; padding: 9px 16px 11px; white-space: nowrap;
+        background: var(--vf, var(--yellow)); color: var(--vft, var(--navy)); }
+      .ph { position: absolute; left: 120px; top: 1690px; font-size: 32px; line-height: 1.35; white-space: nowrap; }
+      #root { --vf: var(--blue); --vft: #fff; }
+      .panel { position: absolute; left: 0; top: 0; width: 100%; height: 700px; background: var(--fog); }
+      .plate { position: absolute; left: 0; top: 700px; width: 100%; height: 1220px; background: #c6cfd7; }
+      .hero { color: var(--blue); } .line { color: var(--navy); }
+      #ai-line { top: 288px; font-size: 136px; line-height: 1.02; color: var(--blue); }
+    </style>
+    <div id="root" data-composition-id="ai" data-width="1080" data-height="1920">
+      <div class="plate"></div><div class="panel"></div>
+      <div class="vf" id="ai-vf-h" style="left:120px;top:990px;width:250px;height:250px"><svg viewBox="0 0 100 100"><path d="M1 21.5V1H21.5M78.5 1H99V21.5M99 78.5V99H78.5M21.5 99H1V78.5" /></svg></div>
+      <div id="ai-tag-h" class="tag" style="left:120px;top:922px">HUMAN</div>
+      <div class="vf" id="ai-vf-v" style="left:430px;top:830px;width:450px;height:450px"><svg viewBox="0 0 100 100"><path d="M1 21.5V1H21.5M78.5 1H99V21.5M99 78.5V99H78.5M21.5 99H1V78.5" /></svg></div>
+      <div id="ai-tag-v" class="tag" style="left:430px;top:762px">VEHICLE</div>
+      <div id="ai-line" class="clip line" data-start="0" data-duration="4" data-track-index="2">Fewer false<br />alarms.</div>
+      <div id="ai-ph" class="clip ph" data-start="0" data-duration="4" data-track-index="3" data-layout-ignore style="color:#2f3842">Higgsfield shot C<br />At the gate: a person walks, a van passes</div>
+    </div>
+    <script>
+      {
+        const tl = gsap.timeline({ paused: true });
+        window.__timelines["ai"] = tl;
+      }
+    </script>
+</template>

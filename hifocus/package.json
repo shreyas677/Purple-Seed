@@ -1,0 +1,16 @@
+{
+  "name": "hifocus-reel",
+  "private": true,
+  "description": "Hi-Focus Instagram Reel, built with HyperFrames",
+  "dependencies": {
+    "gsap": "3.15.0",
+    "hyperframes": "0.10.79"
+  },
+  "scripts": {
+    "fonts": "sh scripts/get-fonts.sh",
+    "dev": "hyperframes preview",
+    "check": "hyperframes check --safe-zone reels",
+    "render": "hyperframes render",
+    "board": "node scripts/board-pdf.js"
+  }
+}

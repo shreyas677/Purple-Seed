@@ -1,0 +1,46 @@
+<template>
+    <style>
+      @font-face { font-family: "General Sans"; font-weight: 700; src: url("assets/fonts/general-sans-700.woff2"); }
+      @font-face { font-family: "General Sans"; font-weight: 600; src: url("assets/fonts/general-sans-600.woff2"); }
+      @font-face { font-family: "IBM Plex Sans"; font-weight: 500; src: url("assets/fonts/ibm-plex-sans-latin-500-normal.woff2"); }
+      #root { position: absolute; inset: 0; overflow: hidden; font-family: "IBM Plex Sans", sans-serif; font-weight: 500;
+        --blue: #0981c4; --navy: #0e1723; --fog: #eef2f5; --carbon: #171c22; --steel: #5e6977; --yellow: #ffb547; }
+      .fill { position: absolute; inset: 0; }
+      .hero, .line { position: absolute; left: 120px; font-family: "General Sans", sans-serif; font-weight: 700; white-space: nowrap; }
+      .hero { top: 292px; font-size: 250px; line-height: 1; letter-spacing: -0.03em; margin-left: -10px; }
+      .line { top: 544px; font-size: 92px; line-height: 1.05; letter-spacing: -0.015em; }
+      .small { position: absolute; left: 120px; font-size: 42px; line-height: 1.25; }
+      .vf { position: absolute; left: 0; top: 0; width: 100px; height: 100px; }
+      .vf svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+      .vf path { fill: none; stroke: var(--vf, var(--yellow)); stroke-width: 9; vector-effect: non-scaling-stroke; }
+      .tag { position: absolute; font-size: 40px; font-weight: 500; line-height: 1; padding: 9px 16px 11px; white-space: nowrap;
+        background: var(--vf, var(--yellow)); color: var(--vft, var(--navy)); }
+      .ph { position: absolute; left: 120px; top: 1690px; font-size: 32px; line-height: 1.35; white-space: nowrap; }
+      #sp-ground { background: var(--navy); }
+      #sp-cam { position: absolute; left: 0; top: 0; width: 2000px; height: 2000px; transform-origin: 0 0; }
+      .row { position: absolute; left: 120px; font-family: "General Sans", sans-serif; font-weight: 600; font-size: 70px; line-height: 1; letter-spacing: -0.01em; white-space: nowrap; color: #fff; }
+    </style>
+    <div id="root" data-composition-id="specs" data-width="1080" data-height="1920">
+      <div id="sp-ground" class="fill"></div>
+      <img id="sp-cam" src="assets/renders/TI4312DVZK_hero-3q.png" alt="Hi-Focus 2MP Vandal Bullet" data-layout-allow-overflow />
+      <div class="vf" id="sp-vf" style="left:40px;top:860px;width:352px;height:352px"><svg viewBox="0 0 100 100"><path d="M1 21.5V1H21.5M78.5 1H99V21.5M99 78.5V99H78.5M21.5 99H1V78.5" /></svg></div>
+      <div id="sp-1" class="clip row" data-start="0.0" data-duration="3.0" data-track-index="2" style="top:292px">Two-way audio</div>
+      <div id="sp-2" class="clip row" data-start="0.75" data-duration="2.25" data-track-index="2" style="top:388px">120 dB WDR</div>
+      <div id="sp-3" class="clip row" data-start="1.5" data-duration="1.5" data-track-index="2" style="top:484px">microSD up to 512 GB</div>
+      <div id="sp-4" class="clip row" data-start="2.25" data-duration="0.75" data-track-index="2" style="top:580px">PoE</div>
+    </div>
+    <script>
+      {
+        const tl = gsap.timeline({ paused: true });
+        tl.set("#sp-cam", { x: -60, y: 440, scale: 0.6 }, 0);
+        // one step along the camera per line, front to back
+        const stops = [40, 256, 472, 688].map((left) => [left, 860, 352]);
+        stops.forEach(([left, top, s], i) => {
+          tl.set("#sp-vf", { left, top, width: s, height: s }, i * 0.75);
+          tl.set(".row", { color: "#ffffff" }, i * 0.75);
+          tl.set("#sp-" + (i + 1), { color: "#ffb547" }, i * 0.75);
+        });
+        window.__timelines["specs"] = tl;
+      }
+    </script>
+</template>
