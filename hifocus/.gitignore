@@ -2,3 +2,6 @@ node_modules/
 .hyperframes/
 renders/
 boards/stills/contact-sheet-*.jpg
+assets/sfx/night-hum.mp3
+assets/sfx/lens-motor.mp3
+assets/sfx/rain.mp3

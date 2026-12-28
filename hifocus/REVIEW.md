@@ -1,19 +1,22 @@
-# Draft 2 review
+# Draft 3 review
 
-**What it is:** the full 29-second reel, animated, with a guide voiceover and sound effects. The two Higgsfield clips are still blank and there is no music yet.
+**What it is:** the complete 29-second reel: both Higgsfield clips, the approved narrator (voice A), music and effects. Nothing is blank any more.
 
-**Choices made while animating**
-- The viewfinder carries most of the scene changes: it grows past the frame, then closes in on the next subject.
-- Scene 5: the text panel lifts so the gate fills the frame, then drops back with "Fewer false alarms."
-- Scene 6: a stone strikes the hood, so the hit has a visible cause. The camera itself never moves.
-- Scene 7: the viewfinder frames the front, lens, body and mount, one for each spec line. This is a general pointer, not a part diagram; the client should be happy with it.
-- The logo is the original file and only ever fades.
+**Made in Higgsfield:** two clips, one take each. The limit was three.
 
-**Checked:** HyperFrames check has no errors. Three safe-area warnings are kept on purpose: they measure the empty font box above the large numbers, and the lettering itself starts 65 px or more below the limit. Motion was reviewed frame by frame. Sound was measured, not heard: -17.8 LUFS overall, peak -2.1 dB. All 13 voice lines fit without overlapping, and each stays inside its scene, except "Hit it.", which starts just before its scene so the impact answers it.
+**Choices made while finishing**
+- The viewfinders follow the real footage: the watchman, the gate as the lens zooms, then the worker and the van.
+- The van passes in front of the worker, so his "HUMAN" box lets go and locks on again when he reappears.
+- The angle shown during the zoom (102.9° to 31.4°) is worked out from how much the picture grows. The gate grows 4.5 times, which is what those two angles give; "5×" is the figure on the product sheet.
+- The day clip's zoom runs about 1.3 times faster than generated, so it ends with the line "From the whole yard to one gate."
+- The day brackets have a thin white edge, because plain blue disappeared against the blue-grey gate.
+- The stone hit and the four spec lines land on the music's beat. The music stops for one beat on the hit.
 
-**Still to come**
-- Clip 1 and clip 2. Replace `#clip-1` and `#clip-2` in `index.html`, remove the "Higgsfield clip" labels, put the last frame of clip 1 in the lens (`#pr-yard`), and match the viewfinders to the people and van.
-- The final voiceover, in Indian English. The guide voice is for timing only: a rough speech recogniser caught about half its words, against about 70% for a standard British voice.
-- Music, entering at scene 3.
-- Sounds in the script with no file yet: low hum, lens motor, rain.
-- A larger white logo file.
+**Checked:** HyperFrames check has no errors. Three safe-area warnings are kept on purpose: they measure the empty font box above the large numbers, and the lettering itself is inside the limit. Frames were reviewed through the whole film. Speech recognition got every word of the narration right in the source take.
+
+**Sound was measured, not heard:** -15.6 LUFS overall, peak -1.4 dB, voice about 10 dB above the music. Someone should listen once on a phone before it goes to the client.
+
+**Still needed**
+- A larger or vector white logo. The current file is 417 px wide and is shown at that size.
+- Client approval of the spec-to-part pairings in scene 7 (the viewfinder points at the front, lens, body and mount).
+- A person to confirm on the live pages that Higgsfield and Epidemic Sound licences cover this client's use.

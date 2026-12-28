@@ -6,9 +6,9 @@ A 29-second Instagram Reel for the 2MP Vandal Bullet camera, built with [HyperFr
 - `storyboard/`: storyboard PDFs for review (v3 is current)
 - `STORYBOARD.md`, `boards/`: the plan and the stills behind the PDF
 - `index.html`, `compositions/frames/`: the reel, one file per scene
-- `assets/`: original logo, camera renders, fonts and sound effects
-- `script/sound-brief.md`: voice timings, music and effects still to be made
-- `samples/`: narrator samples and the yard stills, waiting for approval
+- `assets/`: original logo, camera renders, footage, voice, music, fonts and sound effects
+- `script/sound-brief.md`: voice timings and the music brief
+- `samples/`: narrator samples and yard stills (voice A and the yard are approved)
 - `REVIEW.md`: what was checked in the current draft, and what is still to come
 - `.claude/skills/`: HyperFrames skills for Claude Code
 
@@ -26,4 +26,4 @@ npm run fonts
 npm run dev
 ```
 
-`npm run fonts` downloads General Sans, which is free to use but may not be stored here. `npm run check` tests the reel, `npm run board` rebuilds the storyboard PDF, and `npm run render` exports the video.
+`npm run fonts` downloads General Sans, which is free to use but may not be stored here. Three sound effects are also left out; `assets/sfx/CREDITS.md` says how to get them. `npm run check` tests the reel, `npm run board` rebuilds the storyboard PDF, and `npm run render` exports the video.
