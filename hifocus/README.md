@@ -7,6 +7,7 @@ A 29-second Instagram Reel for the 2MP Vandal Bullet camera, built with [HyperFr
 - `STORYBOARD.md`, `boards/`: the plan and the stills behind the PDF
 - `index.html`, `compositions/frames/`: the reel, one file per scene
 - `assets/`: original logo, camera renders, fonts and sound effects
+- `script/sound-brief.md`: voice timings, music and effects still to be made
 - `REVIEW.md`: what was checked in the current draft, and what is still to come
 - `.claude/skills/`: HyperFrames skills for Claude Code
 
