@@ -1,6 +1,6 @@
 # Hi-Focus reel: "Spotted"
 
-A 29-second Instagram Reel for the 2MP Vandal Bullet camera, built with [HyperFrames](https://github.com/heygen-com/hyperframes).
+A 34-second Instagram Reel for the 2MP Vandal Bullet camera, built with [HyperFrames](https://github.com/heygen-com/hyperframes).
 
 - `script/`: script, claims check and brand rules (v2 is the approved version)
 - `storyboard/`: storyboard PDFs for review (v3 is current)

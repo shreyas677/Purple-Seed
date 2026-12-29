@@ -1,6 +1,6 @@
 # Sound brief
 
-**Status:** made and in the reel (draft 3). Exact starts are in `index.html`; a few moved by up to a quarter of a second to suit the final voice and the music's beat.
+**Status:** made and in the reel. Exact starts are in `index.html`; a few moved by up to a quarter of a second to suit the final voice and the music's beat. From scene 4 on, everything sits up to 4.8 seconds later in final v2, which is 33.8 seconds long.
 
 For the 29-second reel. Words are from the approved script v2. Everything here can be made in Higgsfield (Eleven v4 for the voice, ElevenLabs Music v2.5, Mirelo SFX 2.0).
 

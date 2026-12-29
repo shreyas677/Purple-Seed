@@ -25,10 +25,10 @@
       <div id="sp-rig" data-layout-allow-overflow><img id="sp-cam" src="assets/renders/TI4312DVZK_hero-3q.png" alt="Hi-Focus 2MP Vandal Bullet" />
       <svg class="ov" viewBox="0 0 1080 1920" data-layout-allow-overflow><g id="sp-vf"><g id="sp-vf-r"><path class="b" d="M1 21.5V1H21.5M78.5 1H99V21.5M99 78.5V99H78.5M21.5 99H1V78.5" /></g></g></svg>
       </div>
-      <div id="sp-1" class="clip txt row" data-start="0.0" data-duration="3.0" data-track-index="2" style="top:292px"><span id="sp-1-t">Two-way audio</span></div>
-      <div id="sp-2" class="clip txt row" data-start="0.6" data-duration="2.4" data-track-index="2" style="top:388px"><span id="sp-2-t">120 dB WDR</span></div>
-      <div id="sp-3" class="clip txt row" data-start="1.2" data-duration="1.8" data-track-index="2" style="top:484px"><span id="sp-3-t">microSD up to 512 GB</span></div>
-      <div id="sp-4" class="clip txt row" data-start="1.8" data-duration="1.2" data-track-index="2" style="top:580px"><span id="sp-4-t">PoE</span></div>
+      <div id="sp-1" class="clip txt row" data-start="0.0" data-duration="6.0" data-track-index="2" style="top:292px"><span id="sp-1-t">Two-way audio</span></div>
+      <div id="sp-2" class="clip txt row" data-start="1.2" data-duration="4.8" data-track-index="2" style="top:388px"><span id="sp-2-t">120 dB WDR</span></div>
+      <div id="sp-3" class="clip txt row" data-start="2.4" data-duration="3.6" data-track-index="2" style="top:484px"><span id="sp-3-t">microSD up to 512 GB</span></div>
+      <div id="sp-4" class="clip txt row" data-start="3.6" data-duration="2.4" data-track-index="2" style="top:580px"><span id="sp-4-t">PoE</span></div>
     </div>
     <script>
       {
@@ -48,11 +48,11 @@
         const out = (el, t, d = 0.15) => tl.fromTo(el, { opacity: 1 }, { opacity: 0, duration: d, ease: "power2.in", immediateRender: false }, t);
         // slow push along the camera; the viewfinder frames a part for each line: front, lens, body, mount
         tl.set("#sp-cam", { x: -60, y: 440, scale: 0.6, transformOrigin: "0 0" }, 0);
-        tl.fromTo("#sp-rig", { x: 14 }, { x: -14, duration: 3, ease: "none" }, 0);
-        path("#sp-vf", [[0, box(-60, 760, 570)], [0, box(35, 875, 380), 0.3, "expo.out"], [0.6, box(80, 945, 220), 0.3, "expo.out"], [1.2, box(300, 780, 480), 0.35, "expo.out"], [1.8, box(688, 860, 352), 0.3, "expo.out"], [2.78, box(-210, 35, 1500), 0.22, "power3.in"]]);
-        for (let i = 0; i < 4; i++) { const t = i * 0.6, el = `#sp-${i + 1}-t`; wipe(el, t + 0.02, 0.22);
-          tl.set(el, { color: "#ffb547" }, t); if (i < 3) tl.set(el, { color: "#ffffff" }, t + 0.6); out(el, 2.84, 0.13); }
-        out("#sp-cam", 2.8, 0.18);
+        tl.fromTo("#sp-rig", { x: 14 }, { x: -14, duration: 6, ease: "none" }, 0);
+        path("#sp-vf", [[0, box(-60, 760, 570)], [0, box(35, 875, 380), 0.3, "expo.out"], [1.2, box(80, 945, 220), 0.35, "expo.out"], [2.4, box(300, 780, 480), 0.35, "expo.out"], [3.6, box(688, 860, 352), 0.35, "expo.out"], [5.78, box(-210, 35, 1500), 0.22, "power3.in"]]);
+        for (let i = 0; i < 4; i++) { const t = i * 1.2, el = `#sp-${i + 1}-t`; wipe(el, t + 0.02, 0.22);
+          tl.set(el, { color: "#ffb547" }, t); if (i < 3) tl.set(el, { color: "#ffffff" }, t + 1.2); out(el, 5.84, 0.13); }
+        out("#sp-cam", 5.8, 0.18);
         window.__timelines["specs"] = tl;
       }
     </script>

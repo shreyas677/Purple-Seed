@@ -16,23 +16,22 @@
       .ov .b { fill: none; stroke: var(--vf); stroke-width: 9; vector-effect: non-scaling-stroke; }
       .tag { position: absolute; left: 0; top: 0; font-size: 40px; line-height: 1; padding: 9px 16px 11px; white-space: nowrap; background: var(--vf); color: var(--vft); }
       .txt { color: #fff; }
-      #tg-wall { position: absolute; left: 1022px; top: 0; width: 58px; height: 100%; background: #2b3542; }
       #tg-cam { position: absolute; left: 0; top: 0; width: 2000px; height: 2000px; }
       /* rain stays faint behind the wording */
       .sky { position: absolute; inset: 0; overflow: hidden; -webkit-mask-image: linear-gradient(#000 210px, rgba(0,0,0,.22) 290px, rgba(0,0,0,.22) 640px, #000 720px); mask-image: linear-gradient(#000 210px, rgba(0,0,0,.22) 290px, rgba(0,0,0,.22) 640px, #000 720px); }
       .front { -webkit-mask-image: linear-gradient(transparent 640px, #000 760px); mask-image: linear-gradient(transparent 640px, #000 760px); }
     </style>
     <div id="root" data-composition-id="tough" data-width="1080" data-height="1920">
-      <div class="fill" style="background: var(--navy)"></div><div id="tg-wall"></div>
+      <div class="fill" style="background: var(--navy)"></div>
       <div id="tg-back" class="sky" data-layout-ignore><svg id="tg-r1" class="ov" viewBox="0 0 1080 1920"></svg></div>
       <svg class="ov" viewBox="0 0 1080 1920" data-layout-allow-overflow><g id="tg-vf"><g id="tg-vf-r"><path class="b" d="M1 21.5V1H21.5M78.5 1H99V21.5M99 78.5V99H78.5M21.5 99H1V78.5" /></g></g></svg>
       <img id="tg-cam" src="assets/renders/TI4312DVZK_profile-facing-left.png" alt="Hi-Focus camera, side view" data-layout-allow-overflow />
       <svg class="ov" viewBox="0 0 1080 1920" data-layout-ignore><g id="tg-chips"></g><g id="tg-stone"><path d="M-30 -8L-12 -27L17 -24L32 -3L21 22L-9 28L-28 14Z" fill="#8d99a6" /><path d="M-30 -8L-12 -27L17 -24L4 -4Z" fill="#c3ccd4" /></g><g id="tg-drops"></g></svg>
       <div id="tg-front" class="sky front" data-layout-ignore><svg id="tg-r2" class="ov" viewBox="0 0 1080 1920"></svg></div>
-      <div id="tg-ik" class="clip txt hero" data-start="0.35" data-duration="1.65" data-track-index="2"><span id="tg-ik-t">IK10</span></div>
-      <div id="tg-ik-l" class="clip txt line" data-start="0.35" data-duration="1.65" data-track-index="2"><span id="tg-ik-l-t">Vandal-resistant</span></div>
-      <div id="tg-ip" class="clip txt hero" data-start="2" data-duration="2" data-track-index="2"><span id="tg-ip-t">IP67</span></div>
-      <div id="tg-ip-l" class="clip txt line" data-start="2" data-duration="2" data-track-index="2"><span id="tg-ip-l-t">Weatherproof</span></div>
+      <div id="tg-ik" class="clip txt hero" data-start="0.35" data-duration="2.25" data-track-index="2"><span id="tg-ik-t">IK10</span></div>
+      <div id="tg-ik-l" class="clip txt line" data-start="0.35" data-duration="2.25" data-track-index="2"><span id="tg-ik-l-t">Vandal-resistant</span></div>
+      <div id="tg-ip" class="clip txt hero" data-start="2.6" data-duration="2.6" data-track-index="2"><span id="tg-ip-t">IP67</span></div>
+      <div id="tg-ip-l" class="clip txt line" data-start="2.6" data-duration="2.6" data-track-index="2"><span id="tg-ip-l-t">Weatherproof</span></div>
     </div>
     <script>
       {
@@ -51,7 +50,7 @@
         const stamp = (el, t) => tl.fromTo(el, { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, transformOrigin: "0% 60%", duration: 0.2, ease: "expo.out" }, t);
         const out = (el, t, d = 0.15) => tl.fromTo(el, { opacity: 1 }, { opacity: 0, duration: d, ease: "power2.in", immediateRender: false }, t);
         let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647; // seeded, so every render matches
-        const $ = (id) => document.getElementById(id), HIT = 0.4, S = 0.52, CX = 42, CY = 530;
+        const $ = (id) => document.getElementById(id), HIT = 0.4, S = 0.52, CX = 24, CY = 530;
         tl.set("#tg-cam", { x: CX, y: CY, scale: S, transformOrigin: "0 0" }, 0); // the camera never moves
         // the hit: a stone strikes the hood and glances off; only the viewfinder is knocked
         tl.fromTo("#tg-stone", { x: -90, y: 330, rotation: 0 }, { x: 292, y: 884, rotation: 160, duration: 0.15, ease: "none" }, HIT - 0.15);
@@ -69,19 +68,19 @@
         tl.fromTo("#tg-vf-r", { rotation: 0, svgOrigin: "50 50" }, { rotation: 8, duration: 0.06, ease: "power4.out" }, HIT);
         tl.fromTo("#tg-vf-r", { rotation: 8 }, { rotation: 0, duration: 0.9, ease: "elastic.out(1, 0.45)", immediateRender: false }, HIT + 0.3);
         stamp("#tg-ik-t", HIT); wipe("#tg-ik-l-t", HIT + 0.2);
-        // 2 s: rain. Each layer is one seamless tile, repeated, falling at its own speed
+        // 2.6 s: rain. Each layer is one seamless tile, repeated, falling at its own speed
         const LEAN = 0.17, H = 1920, tile = (n, o, w) => { let p = ""; for (let i = 0; i < n; i++) { const x = rnd() * 1500 - 60, y = rnd() * H, l = 80 + rnd() * 160, op = 0.14 + rnd() * o, sw = w + rnd() * 2.2;
           for (const k of [-1, 0]) p += `<path d="M${x - k * H * LEAN} ${y + k * H}l${-l * LEAN} ${l}" stroke="#eef2f5" stroke-linecap="round" stroke-opacity="${op}" stroke-width="${sw}" />`; } return p; };
         $("tg-r1").innerHTML = tile(190, 0.2, 1.4); $("tg-r2").innerHTML = tile(80, 0.42, 2.2);
-        [["#tg-r1", 2 / 3, 2], ["#tg-r2", 0.5, 3]].forEach(([r, d, n]) => tl.fromTo(r, { x: 0, y: 0 }, { x: -H * LEAN, y: H, duration: d, ease: "none", repeat: n, immediateRender: false }, 2));
-        tl.fromTo(["#tg-back", "#tg-front"], { opacity: 0 }, { opacity: 1, duration: 0.16, ease: "none" }, 2);
+        [["#tg-r1", 0.65, 3], ["#tg-r2", 0.52, 4]].forEach(([r, d, n]) => tl.fromTo(r, { x: 0, y: 0 }, { x: -H * LEAN, y: H, duration: d, ease: "none", repeat: n, immediateRender: false }, 2.6));
+        tl.fromTo(["#tg-back", "#tg-front"], { opacity: 0 }, { opacity: 1, duration: 0.16, ease: "none" }, 2.6);
         // drops breaking on the hood
         let drops = ""; for (let i = 0; i < 70; i++) { const nx = 125 + rnd() * 950; drops += `<circle cx="${CX + nx * S}" cy="${CY + (728 + (nx - 117) * 0.036) * S - 3}" r="${2 + rnd() * 2.8}" fill="#eef2f5" />`; }
         $("tg-drops").innerHTML = drops;
-        [...$("tg-drops").children].forEach((c) => { const d = 0.16 + rnd() * 0.16, gap = rnd() * 0.12, at = 2.1 + rnd() * 0.3;
+        [...$("tg-drops").children].forEach((c) => { const d = 0.16 + rnd() * 0.16, gap = rnd() * 0.12, at = 2.7 + rnd() * 0.3;
           tl.set(c, { opacity: 0 }, 0);
-          tl.fromTo(c, { x: 0, y: 0, opacity: 0.95 }, { x: (rnd() - 0.6) * 34, y: -10 - rnd() * 34, opacity: 0, duration: d, ease: "power1.out", repeat: Math.floor((3.95 - at) / (d + gap)) - 1, repeatDelay: gap, immediateRender: false }, at); });
-        focus("#tg-ip-t", 2.05, 0.24); wipe("#tg-ip-l-t", 2.3);
+          tl.fromTo(c, { x: 0, y: 0, opacity: 0.95 }, { x: (rnd() - 0.6) * 34, y: -10 - rnd() * 34, opacity: 0, duration: d, ease: "power1.out", repeat: Math.floor((5.15 - at) / (d + gap)) - 1, repeatDelay: gap, immediateRender: false }, at); });
+        focus("#tg-ip-t", 2.65, 0.24); wipe("#tg-ip-l-t", 2.9);
         window.__timelines["tough"] = tl;
       }
     </script>

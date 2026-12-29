@@ -1,8 +1,14 @@
 # Final reel review
 
-**Status:** final. Draft 3 was approved, and the final export is the same film at a higher quality setting. The logo stays at its original size (417 px wide).
+**Status:** final v2, waiting for sign-off. Draft 3 was approved; v2 answers the feedback on it. The logo stays at its original size (417 px wide).
 
-**What it is:** the complete 29-second reel: both Higgsfield clips, the approved narrator (voice A), music and effects. Nothing is blank any more.
+**Changed in v2, from feedback**
+- The four spec lines were too quick to read. A new line now appears every 1.2 seconds instead of 0.6, and the full list then holds for about 2.2 seconds. The scene is 6 seconds instead of 3.
+- The model number, IK10 and IP67 each stay up 0.6 seconds longer.
+- The grey strip on the right of the IK10 and IP67 scene is gone. It was meant as the wall the camera is fixed to, but looked like an error.
+- The reel is 33.8 seconds instead of 29. The music repeats two bars to cover it; voice and effects moved with their scenes.
+
+**What it is:** the complete reel: both Higgsfield clips, the approved narrator (voice A), music and effects. Nothing is blank any more.
 
 **Made in Higgsfield:** two clips, one take each. The limit was three.
 
@@ -17,7 +23,7 @@
 
 **Checked:** HyperFrames check has no errors. Three safe-area warnings are kept on purpose: they measure the empty font box above the large numbers, and the lettering itself is inside the limit. Frames were reviewed through the whole film. Speech recognition got every word of the narration right in the source take.
 
-**Sound was measured, not heard:** -15.6 LUFS overall, peak -1.4 dB, voice about 10 dB above the music. Someone should listen once on a phone before it goes to the client.
+**Sound was measured, not heard:** -15.8 LUFS overall, peak -1.4 dB, voice about 10 dB above the music. Someone should listen once on a phone before it goes to the client.
 
 **Still needed before publishing**
 - Client approval of the spec-to-part pairings in scene 7 (the viewfinder points at the front, lens, body and mount).
